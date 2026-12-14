@@ -3,6 +3,14 @@
 All notable changes to the project `WFile` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## Unreleased
+
+- Fixed `writeAsXml` so it writes to the requested destination path.
+- Preserved leading root separators when constructing `WFile` instances from root-led paths.
+- Corrected the default pretty-print newline used by `XmlFilesystemBroker`.
+- Prevented file copying from deleting an existing destination directory and its contents.
+- Improved fallback MIME detection for tabbed and non-ASCII UTF-8 text, and made missing files report an undetermined MIME instead of throwing a null-check error.
+
 ## 0.5.5
 
 - Upgraded dependencies to the latest majors: `xml` 7.x, `mime` 2.x, `image` 4.13.x, `json_dart` 0.1.5. This release unblocks the xml 7 / mime 2 line for all downstream consumers.

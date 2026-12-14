@@ -1,7 +1,10 @@
-import 'dart:io' show Directory, File, PathNotFoundException;
+import 'dart:io'
+    show Directory, File, FileSystemException, PathNotFoundException;
 
+import 'package:path/path.dart' as ph;
 import 'package:wfile/wfile.dart';
 import 'package:test/test.dart';
+import 'package:xml/xml.dart';
 
 void main() {
   group('exists path, Linux separators', () {
@@ -117,6 +120,12 @@ void main() {
     expect(f.npath, path);
   });
 
+  test('root-led paths keep their leading separator', () {
+    final f = WFile('/tmp/wfile-root');
+
+    expect(f.npath, '/tmp/wfile-root');
+  });
+
   // test(
   //     'exists path, constructing a path from [Directory]s, [File] and [Directory]',
   //     () {
@@ -230,6 +239,21 @@ void main() {
     });
   });
 
+  group('writeAsXml', () {
+    test('writes to the requested relative path', () {
+      final dir = Directory.systemTemp.createTempSync('wfile_write_xml');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final f = WFile(dir.path);
+      final xml = XmlDocument.parse('<root><child/></root>');
+
+      f.writeAsXml(xml, 'nested/out.xml', true);
+
+      final written = File(f.join('nested/out.xml'));
+      expect(written.existsSync(), isTrue);
+      expect(written.readAsStringSync(), contains('<child/>'));
+    });
+  });
+
   group('copy file', () {
     final f = WFile('test/data/a');
 
@@ -257,6 +281,22 @@ void main() {
       r = f.copy('README.md', 'Copy of README.md');
       expect(r.existsFile(), isTrue);
       r.delete();
+    });
+
+    test('existing directory destination is rejected without deleting it', () {
+      final dir = Directory.systemTemp.createTempSync('wfile_copy_directory');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final root = WFile(dir.path)..writeAsText('payload', 'source.txt');
+      final destination = Directory(ph.join(dir.path, 'destination'))
+        ..createSync();
+      final sentinel = File(ph.join(destination.path, 'sentinel.txt'))
+        ..writeAsStringSync('keep me');
+
+      expect(
+        () => root.copy('source.txt', 'destination'),
+        throwsA(const TypeMatcher<FileSystemException>()),
+      );
+      expect(sentinel.existsSync(), isTrue);
     });
   });
 
@@ -321,6 +361,29 @@ void main() {
 
     test('text/plain', () {
       expect(f.mime('happy.txt'), 'text/plain');
+    });
+  });
+
+  group('mime fallback content detection', () {
+    test('tabbed and non-ASCII UTF-8 text are text', () {
+      final dir = Directory.systemTemp.createTempSync('wfile_mime_text');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      File(ph.join(dir.path, 'tabbed')).writeAsStringSync('hello	world');
+      File(ph.join(dir.path, 'unicode')).writeAsStringSync('hello é');
+      final f = WFile(dir.path);
+
+      expect(f.mime('tabbed'), 'text');
+      expect(f.mime('unicode'), 'text');
+    });
+
+    test('binary bytes and missing files have undetermined MIME', () {
+      final dir = Directory.systemTemp.createTempSync('wfile_mime_binary');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      File(ph.join(dir.path, 'binary')).writeAsBytesSync(const [0, 1, 2, 3]);
+      final f = WFile(dir.path);
+
+      expect(f.mime('binary'), '');
+      expect(f.mime('missing'), '');
     });
   });
 

@@ -7,7 +7,7 @@ class WFile with CanWorkWithFile, TypeFileResolver {
     this.createPathIfNotExists = false,
     this.exceptionWhenFileNotExists = false,
   }) {
-    this.path = join(path, false);
+    this.path = path;
 
     if (createPathIfNotExists) {
       counstructPath();

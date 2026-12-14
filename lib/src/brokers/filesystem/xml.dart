@@ -5,7 +5,7 @@ class XmlFilesystemBroker extends FilesystemBroker<XmlDocument> {
     super.path, {
     this.pretty = false,
     this.indent = '  ',
-    this.newLine = '/r/n',
+    this.newLine = '\r\n',
     super.createPathIfNotExists = false,
     super.exceptionWhenFileNotExists = false,
   });

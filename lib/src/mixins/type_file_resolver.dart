@@ -33,10 +33,24 @@ mixin TypeFileResolver on CanWorkWithFile {
     }
 
     // check if the file contains any non-printable characters
-    final bytes = readAsBytes(pathToFile)!;
-    const spices = [0xa, 0xd];
-    for (final byte in bytes) {
-      if ((byte < 0x20 || byte > 0x7f) && !spices.contains(byte)) {
+    final bytes = readAsBytes(pathToFile);
+    if (bytes == null) {
+      return '';
+    }
+
+    final String content;
+    try {
+      content = utf8.decode(bytes);
+    } on FormatException {
+      return '';
+    }
+
+    const whitespace = [0x9, 0xa, 0xd];
+    for (final rune in content.runes) {
+      if (whitespace.contains(rune)) {
+        continue;
+      }
+      if (rune < 0x20 || (rune >= 0x7f && rune <= 0x9f)) {
         // file is "binary"
         return '';
       }

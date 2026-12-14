@@ -13,11 +13,19 @@ mixin CanWorkWithFile on Object {
     _path = _sanitizePath(v);
   }
 
-  /// If `true` returns `null` when a requested file not found.
+  /// If `true` throws when a requested file is not found;
+  /// otherwise the read accessors return `null`.
   bool get exceptionWhenFileNotExists => false;
 
-  static String _sanitizePath(dynamic v) =>
-      ph.joinAll(_joinWithoutPrefix(v)?.trim().npath.pathToList ?? []);
+  static String _sanitizePath(dynamic v) {
+    if (v is String) {
+      final path = v.trim().npath;
+      return path.isEmpty ? '' : ph.normalize(path);
+    }
+
+    final path = _joinWithoutPrefix(v);
+    return path == null || path.isEmpty ? '' : ph.normalize(path);
+  }
 
   /// Normalized path.
   /// See [PathStringExt.npath].
@@ -181,7 +189,7 @@ mixin CanWorkWithFile on Object {
     dynamic pathToFile,
     bool pretty = false,
   ]) =>
-      writeAsText(xml.toXmlString(pretty: pretty));
+      writeAsText(xml.toXmlString(pretty: pretty), pathToFile);
 
   /// Returns a link to copied file.
   WFile copy(dynamic from, dynamic to) {
@@ -191,7 +199,12 @@ mixin CanWorkWithFile on Object {
     }
 
     final pto = join(to);
-    WFile(pto).delete();
+    if (Directory(pto).existsSync()) {
+      throw FileSystemException('Destination is a directory', pto);
+    }
+    if (File(pto).existsSync()) {
+      File(pto).deleteSync();
+    }
     counstructPathToFile(pto);
     final copied = File(pfrom).copySync(pto);
 
