@@ -1,8 +1,7 @@
 name: wfile
 description: >-
-  Convenient work with JSON, image, text, binary files across multiple platforms.
-  Can detect MIME types.
-repository: https://github.com/signmotion/wfile
+  Read and write JSON, image, text, binary, and XML files with one-line calls in Dart: typed content accessors, MIME type detection, and platform-independent path handling.
+repository: https://github.com/syrokomskyi/wfile
 topics:
   - files
   - xml
