@@ -3,7 +3,7 @@
 All notable changes to the project `WFile` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
-## Unreleased
+## 0.5.6
 
 - Fixed `writeAsXml` so it writes to the requested destination path.
 - Preserved leading root separators when constructing `WFile` instances from root-led paths.
