@@ -3,6 +3,10 @@
 All notable changes to the project `WFile` will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## 0.5.5
+
+- Upgraded dependencies to the latest majors: `xml` 7.x, `mime` 2.x, `image` 4.13.x, `json_dart` 0.1.5. This release unblocks the xml 7 / mime 2 line for all downstream consumers.
+
 ## 0.5.4
 
 - Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
