@@ -1,7 +1,15 @@
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/wfile/master/images/warpgogol-mark.png) open engineering
 
 Read and write JSON, image, text, binary, and XML files with one-line calls in Dart: typed content accessors, MIME type detection, and platform-independent path handling.
 Depends on `dart:io`; it runs on the VM — command-line and server — not in the browser.
+
+API fingerprint:
+
+```dart
+final files = WFile('path/prefix');
+final config = files.readAsJsonMap('map.json');
+final image = files.readAsImage('photos/1.webp');
+```
 
 [![Pub version](https://img.shields.io/pub/v/wfile.svg)](https://pub.dev/packages/wfile)
 [![CI](https://github.com/syrokomskyi/wfile/actions/workflows/dart-ci.yml/badge.svg)](https://github.com/syrokomskyi/wfile/actions/workflows/dart-ci.yml)
@@ -11,17 +19,29 @@ Depends on `dart:io`; it runs on the VM — command-line and server — not in t
 
 ## Quick start
 
-### AI-agent-assisted use
+### For coding agents
 
-Copy one of these prompts into your coding agent. Each prompt is a single line in the source; the page wraps it visually, and copying still yields the complete prompt.
+Copy a task into your coding agent.
 
-**Integrate the package into your project:**
+**Integrate the package:**
 
-> Add the Dart package `wfile` to this project. Use `package:wfile/wfile.dart` and the package's typed file accessors instead of handwritten file-reading boilerplate. Create a minimal working example and make any required `pubspec.yaml` changes.
+```text
+Add the Dart package `wfile` to this project.
+
+Inspect the installed package version and public API. Use `package:wfile/wfile.dart` and the package's typed file accessors instead of handwritten file-reading boilerplate while preserving existing behavior. Handle relevant failures and resource ownership. Add a minimal working example and relevant tests.
+
+Run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 **Read configuration and data files in a CLI tool:**
 
-> Read a JSON configuration file, a text template, and an image with `wfile` in a Dart command-line application. Load each file through the typed accessors of one `WFile` rooted at a data directory, print a summary of what was loaded, and make any required project changes.
+```text
+Read a JSON configuration file, a text template, and an image with `wfile` in a Dart command-line application.
+
+Load each file through the typed accessors of one `WFile` rooted at a data directory, print a summary of what was loaded, and use small existing or newly created fixtures.
+
+Inspect the installed package version and public API before changing code. Preserve existing behavior, handle relevant failures and resource ownership, and make any required project changes. Keep the implementation self-contained, add or update a minimal working example and relevant tests, then run static analysis and tests. Report the package version, changed files, and verification results.
+```
 
 ### Deterministic setup
 
@@ -34,20 +54,26 @@ dart pub add wfile
 Import it:
 
 ```dart
+import 'dart:io';
+
 import 'package:wfile/wfile.dart';
 ```
 
-Read typed content through one rooted file accessor:
+Create a tiny JSON fixture, then read it through the typed accessor:
 
 ```dart
-final f = WFile('path/prefix');
+final root = Directory('_output/wfile_demo')..createSync(recursive: true);
+File('${root.path}/map.json').writeAsStringSync('{"answer": 42}');
 
-final config = f.readAsJsonMap('map.json');
-final image = f.readAsImage('photos/1.webp');
-final type = f.mime('photos/1.webp');
+final files = WFile(root.path);
+print(files.readAsJsonMap('map.json'));
 ```
 
-Paths are segment-aware and platform-independent: `f.readAsImage(['photos', 1, 'happy.png'])` joins the segments with the correct system separator.
+```text
+{answer: 42}
+```
+
+The fixture is created by the example itself, so no pre-existing data files are required.
 
 ## Capability map
 
@@ -119,7 +145,7 @@ f.mime();    // image/webp
 
 Use the capability map for the complete API surface. Generated API documentation gives member-level signatures.
 
-## Platform notes and limitations
+## Contracts and limitations
 
 The package depends on `dart:io` and runs on the Dart VM — command-line and server. It does not compile for the browser.
 
@@ -130,6 +156,8 @@ MIME detection is extension-first: an unknown or misleading extension falls thro
 ## Verification
 
 CI runs on Dart stable on Ubuntu. The workflow checks formatting, runs static analysis, and executes unit tests.
+
+The workflow does not measure coverage, test the lower Dart SDK bound, or run matrix builds across operating systems.
 
 See [Dart CI](https://github.com/syrokomskyi/wfile/actions/workflows/dart-ci.yml) and the [test suite](https://github.com/syrokomskyi/wfile/tree/master/test).
 
@@ -148,10 +176,10 @@ This package is distributed under the [MIT License](https://github.com/syrokomsk
 Originally created by Andrii Syrokomskyi.
 Maintained by Warpgogol as part of Warpgogol Open Engineering.
 
-[![fresher](https://img.shields.io/badge/maintained%20using-fresher-darkgreen.svg?style=for-the-badge)](https://github.com/syrokomskyi/fresher "Keeps Projects Up to Date")
+Maintained using [fresher](https://github.com/syrokomskyi/fresher).
 
 **Small tools. Serious engineering.**
 
 Read the source. Run the tests. Decide for yourself.
 
-[warpgogol®](https://warpgogol.com) · open engineering
+[warpgogol®](https://warpgogol.com) ![](https://raw.githubusercontent.com/syrokomskyi/wfile/master/images/warpgogol-mark.png) open engineering
