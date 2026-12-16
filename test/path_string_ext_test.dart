@@ -7,10 +7,12 @@ void main() {
   });
 
   test('pathToList', () {
-    expect(
-      r'shine\path\to/file.txt'.pathToList,
-      ['shine', 'path', 'to', 'file.txt'],
-    );
+    expect(r'shine\path\to/file.txt'.pathToList, [
+      'shine',
+      'path',
+      'to',
+      'file.txt',
+    ]);
   });
 
   test('pathHead', () {

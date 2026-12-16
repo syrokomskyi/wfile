@@ -22,10 +22,7 @@ class XmlFilesystemBroker extends FilesystemBroker<XmlDocument> {
 
   @override
   void write(String key, XmlDocument value) => wfile.writeAsText(
-      value.toXmlString(
-        pretty: pretty,
-        indent: indent,
-        newLine: newLine,
-      ),
-      key);
+    value.toXmlString(pretty: pretty, indent: indent, newLine: newLine),
+    key,
+  );
 }

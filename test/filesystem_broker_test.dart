@@ -46,8 +46,8 @@ void main() {
 
       broker.write('document.xml', xml);
 
-      final written =
-          File(ph.join(outputPath, 'document.xml')).readAsStringSync();
+      final written = File(ph.join(outputPath, 'document.xml'))
+          .readAsStringSync();
       expect(written, isNot(contains('/r/n')));
       expect(written, contains('\r\n'));
     });

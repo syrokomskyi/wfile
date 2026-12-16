@@ -6,10 +6,10 @@ abstract class FilesystemBroker<T> extends Broker<String, T> {
     bool createPathIfNotExists = false,
     bool exceptionWhenFileNotExists = false,
   }) : wfile = WFile(
-          path,
-          createPathIfNotExists: createPathIfNotExists,
-          exceptionWhenFileNotExists: exceptionWhenFileNotExists,
-        );
+         path,
+         createPathIfNotExists: createPathIfNotExists,
+         exceptionWhenFileNotExists: exceptionWhenFileNotExists,
+       );
 
   final WFile wfile;
 

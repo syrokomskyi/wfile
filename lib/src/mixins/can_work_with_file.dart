@@ -34,10 +34,7 @@ mixin CanWorkWithFile on Object {
   void counstructPath({bool? hasFile}) => counstructPathToFile(path);
 
   /// When [asFolder] is `true`, [pathToFile] was a path to folder.
-  static void counstructPathToFile(
-    String pathToFile, {
-    bool asFolder = false,
-  }) {
+  static void counstructPathToFile(String pathToFile, {bool asFolder = false}) {
     final dir = asFolder ? pathToFile : ph.dirname(pathToFile);
     Directory(dir).createSync(recursive: true);
   }
@@ -47,14 +44,14 @@ mixin CanWorkWithFile on Object {
       : _joinWithoutPrefix(anyPath) ?? '';
 
   static String? _joinWithoutPrefix(dynamic anyPath) => switch (anyPath) {
-        String s => _joinWithoutPrefix(s.trim().npath.pathToList),
-        Iterable<String> l => ph.joinAll(l),
-        Iterable<FileSystemEntity> l => ph.joinAll(l.map((v) => v.path)),
-        Iterable<dynamic> l => ph.joinAll(l.map((v) => _anyTypeToString(v))),
-        FileSystemEntity e => e.path,
-        null => null,
-        dynamic s => _anyTypeToString(s),
-      };
+    String s => _joinWithoutPrefix(s.trim().npath.pathToList),
+    Iterable<String> l => ph.joinAll(l),
+    Iterable<FileSystemEntity> l => ph.joinAll(l.map((v) => v.path)),
+    Iterable<dynamic> l => ph.joinAll(l.map((v) => _anyTypeToString(v))),
+    FileSystemEntity e => e.path,
+    null => null,
+    dynamic s => _anyTypeToString(s),
+  };
 
   /// The part of [path] after the last separator, and without trailing
   /// file extension.
@@ -112,23 +109,17 @@ mixin CanWorkWithFile on Object {
   /// If [alpha] is not provided, then the [maxChannelValue] will be used to
   /// set the alpha.
   Image? readAsImage(dynamic pathToFile, {int? numChannels, num? alpha}) =>
-      readOrDefaults(
-        pathToFile,
-        (file) {
-          final bytes = file.readAsBytesSync();
-          // use filename extension to determine the decoder
-          final image = decodeNamedImage(join(pathToFile), bytes)!;
+      readOrDefaults(pathToFile, (file) {
+        final bytes = file.readAsBytesSync();
+        // use filename extension to determine the decoder
+        final image = decodeNamedImage(join(pathToFile), bytes)!;
 
-          return numChannels == null && alpha == null
-              ? image
-              : image.convert(numChannels: numChannels, alpha: alpha);
-        },
-      );
+        return numChannels == null && alpha == null
+            ? image
+            : image.convert(numChannels: numChannels, alpha: alpha);
+      });
 
-  String? readAsText([
-    dynamic pathToFile,
-    Encoding encoding = utf8,
-  ]) =>
+  String? readAsText([dynamic pathToFile, Encoding encoding = utf8]) =>
       readOrDefaults(
         pathToFile,
         (file) => file.readAsStringSync(encoding: encoding),
@@ -137,16 +128,15 @@ mixin CanWorkWithFile on Object {
   List<String>? readAsTextLines([
     dynamic pathToFile,
     Encoding encoding = utf8,
-  ]) =>
-      readOrDefaults(
-        pathToFile,
-        (file) => file.readAsLinesSync(encoding: encoding),
-      );
+  ]) => readOrDefaults(
+    pathToFile,
+    (file) => file.readAsLinesSync(encoding: encoding),
+  );
 
   XmlDocument? readAsXml([dynamic pathToFile]) => readOrDefaults(
-        pathToFile,
-        (file) => XmlDocument.parse(file.readAsStringSync()),
-      );
+    pathToFile,
+    (file) => XmlDocument.parse(file.readAsStringSync()),
+  );
 
   T? readOrDefaults<T>(
     dynamic pathToFile,
@@ -184,11 +174,7 @@ mixin CanWorkWithFile on Object {
     File(pf).writeAsStringSync(text);
   }
 
-  void writeAsXml(
-    XmlDocument xml, [
-    dynamic pathToFile,
-    bool pretty = false,
-  ]) =>
+  void writeAsXml(XmlDocument xml, [dynamic pathToFile, bool pretty = false]) =>
       writeAsText(xml.toXmlString(pretty: pretty), pathToFile);
 
   /// Returns a link to copied file.
