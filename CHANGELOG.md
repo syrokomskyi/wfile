@@ -1,117 +1,184 @@
 # Changelog
 
-All notable changes to the project `WFile` will be documented in this file.
-See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+All notable changes to this project are documented here. Entries are grouped by type; repetitive documentation, CI, and dependency-only maintenance is summarized.
+
+## Unreleased
+
+## 1.0.0
+
+### Changed
+
+- Advanced the package to the 1.x stabilization baseline as part of the fleet-wide major version reset.
+- Widened the `json_dart` constraint to accept both the previously published 0.x line and the 1.x stabilization line.
 
 ## 0.5.6
 
-- Fixed `writeAsXml` so it writes to the requested destination path.
-- Preserved leading root separators when constructing `WFile` instances from root-led paths.
+### Fixed
+
+- `writeAsXml` now writes to the requested destination path.
+- Leading root separators are preserved when constructing `WFile` instances from root-led paths.
 - Corrected the default pretty-print newline used by `XmlFilesystemBroker`.
-- Prevented file copying from deleting an existing destination directory and its contents.
-- Improved fallback MIME detection for tabbed and non-ASCII UTF-8 text, and made missing files report an undetermined MIME instead of throwing a null-check error.
+- File copying no longer deletes an existing destination directory and its contents.
+- Fallback MIME detection improved for tabbed and non-ASCII UTF-8 text; missing files now report an undetermined MIME instead of throwing a null-check error.
 
 ## 0.5.5
 
-- Upgraded dependencies to the latest majors: `xml` 7.x, `mime` 2.x, `image` 4.13.x, `json_dart` 0.1.5. This release unblocks the xml 7 / mime 2 line for all downstream consumers.
+### CI/Infra
+
+- Upgraded dependencies to the latest majors: `xml` 7.x, `mime` 2.x, `image` 4.13.x, and `json_dart` 0.1.5, unblocking that dependency line for downstream consumers.
 
 ## 0.5.4
 
-- Provided a link to [webduet.de](https://webduet.de "The Modern Planet-Scale Site for Your Ambitions") into `README`.
-- Enhanced [Fresher's badge](https://github.com/signmotion/fresher).
+### Docs
+
+- Added the webduet.de link and refreshed the Fresher badge.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.5.3
 
-- Changed the style for shields in `README`.
-- Added a link to [Awesome Flutter](https://github.com/Solido/awesome-flutter) in `example/README`.
-- Stabilized CI for tests.
-- Excluded some folders from the analysis.
-- Upgraded dependencies.
+### Docs
+
+- Updated shields, cover art, and the example README.
+
+### CI/Infra
+
+- Stabilized CI test execution, narrowed analysis exclusions, and upgraded dependencies.
 
 ## 0.5.2
 
-- Updated cover.
+### Docs
+
+- Updated cover artwork.
 
 ## 0.5.1
 
-- Enhanced `README`: added an opening speech in Welcome section, What's New section, shorted sentences, added a link to [CodeTriangle](https://codetriage.com), replaced badges with supported platforms to <https://badgen.net/pub>, etc.
+### Docs
+
+- Iterated on README presentation and platform metadata.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.5.0
 
-- Added `WFile` construct from `File` or `Directory` and iterated their variants.
-- Provided `basename` and `basenameWithoutExtension` to mixin `CanWorkWithFile` and class `WFile`.
+### Added
+
+- Added construction of `WFile` from `File` or `Directory` and iterated their variants.
+- Added `basename` and `basenameWithoutExtension` to `CanWorkWithFile` and `WFile`.
 - Added an invitation for writers.
-- Fixed file path not being created.
+
+### Fixed
+
+- Fixed file paths not being created.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.4.4
 
-- Updated a curated list in `README`.
-- Added a link to [CodeTriangle](https://codetriage.com) in `README`.
-- Included **Whats New** section in `README`.
-- Provided emojis to some sections in `README`.
-- Added a quality code badge to `README`. Thanks [CodeFactor](https://codefactor.io).
-- Replaced supported platforms and SDKs to dynamic badges. Thanks [Badgen](https://badgen.net/pub).
+### Docs
+
+- Iterated on README badges, platform metadata, quality links, and curated content.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.4.3
 
-- Added **Rationale** section to `README`. Thanks [s00prtr00pr](https://reddit.com/user/s00prtr00pr).
-- Included supported file formats to `README`.
+### Docs
+
+- Added rationale and supported file-format documentation.
 
 ## 0.4.2
 
-- `README`. Added supported platforms, SDKs, better badges, a link to tests, and a help guide for a first-time contribution to open-source.
-- Fixed Windows delimiter path to file not being detected in Linux.
+### Fixed
+
+- Windows path delimiters are now detected correctly on Linux.
+
+### Docs
+
+- Added supported platforms, SDKs, badges, test links, and first-time-contribution guidance.
 
 ## 0.4.1
 
-- Added CI.
-- Provided badges to `README`.
-- Upgraded dependencies.
+### CI/Infra
+
+- Added CI, badges, and dependency upgrades.
 
 ## 0.4.0
 
-- Introduced key-value brokers: `ImageFilesystemBroker`, `TextFilesystemBroker`, `XmlFilesystemBroker`, `FilesystemBroker<T>` and `Broker<K, T>`.
-- Introduced `readAsJsonListListT()`, `delete()`.
-- Keeping `createPathIfNotExists` into `WFile`.
-- Added `example/README` with resourses for learning.
-- Updated `README`.
+### Added
+
+- Introduced key-value brokers: `ImageFilesystemBroker`, `TextFilesystemBroker`, `XmlFilesystemBroker`, `FilesystemBroker<T>`, and `Broker<K, T>`.
+- Introduced `readAsJsonListListT()` and `delete()`.
+- Kept `createPathIfNotExists` in `WFile`.
+
+### Docs
+
+- Updated README and added example learning resources.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.3.3
 
-- Fixed a wrong composite path for `writeAs*()` and `readAsImage()`.
-- Updated `README`.
+### Fixed
+
+- Fixed wrong composite paths for `writeAs*()` and `readAsImage()`.
+
+### CI/Infra
+
 - Upgraded dependencies.
 
 ## 0.3.2
 
-- Added examples to `README`.
+### Docs
+
+- Added README examples.
 
 ## 0.3.1
 
-- Fixed an incorrect result path when a prefix available.
-- Extended a range for a granted version of the package `path`. Reason: avoid conflicts with other packages.
+### Fixed
+
+- Fixed incorrect result paths when a prefix is present.
+
+### CI/Infra
+
+- Widened the supported `path` package range to avoid downstream conflicts.
 
 ## 0.3.0
 
-- Replaced `String path` to `dynamic path`. Reason: this way we can use `String` and `List` for build a path.
-- Switching the behaviour of `WFile` between returning `null` or throwing an exception when a reading file not found.
+### Added
+
+- `WFile` path input now accepts strings and lists.
+- Added configurable behavior for missing reads: return null or throw.
 - Introduced `WFile.readOrDefaults<T>()`.
-- Introduced extensions: `pathHead`, `pathAfterHead`, `pathWithoutTail`, `listToPath`, `listToNPath`.
-- Introduced a predefined path separator `npathSeparator` and system path separator `spathSeparator`.
-- Shorted names for checking exist files and directories.
-- `WFile.readAsImage()` returns `null` instead of an empty image when a file not found.
+- Introduced path extensions and predefined path separators.
+
+### Changed
+
+- Shortened file/directory existence names.
+- `WFile.readAsImage()` returns null instead of an empty image when a file is missing.
+
+### CI/Infra
+
 - Reinforced tests.
-- Updated `README`.
 
 ## 0.2.0
 
-- Introduced a read and write file as XML. Thanks <https://pub.dev/packages/xml>.
+### Added
+
+- Introduced reading and writing files as XML.
 
 ## 0.1.0
+
+### Added
 
 - Initial release.
